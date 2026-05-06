@@ -1,0 +1,127 @@
+/*
+ * print.css — Resume + Portfolio Builder
+ * ----------------------------------------
+ * Print / PDF stylesheet.
+ * Loaded with media="print" in view.html.
+ * Overrides screen styles to produce a clean, professional resume PDF.
+ *
+ * What is hidden when printing:
+ *   - Navigation bar
+ *   - "Download as PDF" button
+ *   - "Edit Details" link
+ *   - Portfolio section (resume only in PDF)
+ *   - Footer
+ *
+ * What is shown:
+ *   - Resume section only, full width, no shadows or borders
+ */
+
+@media print {
+
+  /* -----------------------------------------------------------------------
+     Hide non-resume elements
+     ----------------------------------------------------------------------- */
+
+  .navbar,
+  .btn-download,
+  .btn-edit,
+  .view-actions,
+  .portfolio-section,
+  .footer {
+    display: none !important;
+  }
+
+  /* -----------------------------------------------------------------------
+     Page setup
+     ----------------------------------------------------------------------- */
+
+  @page {
+    size: A4;
+    margin: 1.5cm 1.8cm;   /* top/bottom: 1.5cm, left/right: 1.8cm */
+  }
+
+  body {
+    font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 11pt;
+    line-height: 1.5;
+    color: #000000;
+    background: #ffffff;
+  }
+
+  /* -----------------------------------------------------------------------
+     Container — full width, no padding
+     ----------------------------------------------------------------------- */
+
+  .container {
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* -----------------------------------------------------------------------
+     Resume section — clean, no card styling
+     ----------------------------------------------------------------------- */
+
+  .resume-section {
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Resume header */
+  .resume-name {
+    font-size: 22pt;
+    color: #1a3c5e;
+  }
+
+  .resume-contact {
+    font-size: 10pt;
+    color: #444444;
+  }
+
+  .resume-contact a {
+    color: #1a3c5e;
+  }
+
+  /* Section titles */
+  .resume-block-title {
+    font-size: 9pt;
+    color: #1a3c5e;
+    border-bottom: 1px solid #cccccc;
+    margin-bottom: 6pt;
+    padding-bottom: 2pt;
+  }
+
+  /* Body text */
+  .resume-block p,
+  .resume-block .resume-text {
+    font-size: 10pt;
+    color: #000000;
+  }
+
+  .project-item,
+  .cert-item {
+    font-size: 10pt;
+  }
+
+  /* -----------------------------------------------------------------------
+     Prevent page breaks inside sections
+     ----------------------------------------------------------------------- */
+
+  .resume-block,
+  .project-item,
+  .cert-item,
+  .resume-header {
+    page-break-inside: avoid;
+  }
+
+  /* -----------------------------------------------------------------------
+     Links — show URL text in print
+     ----------------------------------------------------------------------- */
+
+  a[href]::after {
+    content: none;   /* suppress URL printing — links are shown as text labels */
+  }
+
+}

@@ -1,0 +1,909 @@
+/*
+ * style.css — Resume + Portfolio Builder
+ * ----------------------------------------
+ * Main screen stylesheet — enhanced premium UI.
+ * Applies to all pages (index.html and view.html) on screen display.
+ * Print/PDF overrides are in print.css.
+ *
+ * Color palette:
+ *   --primary    : #1a3c5e  (navy blue)   — headings, navbar, hero
+ *   --accent     : #2a9d8f  (teal)        — buttons, badges, highlights
+ *   --accent-lt  : #e8f7f5  (light teal)  — badge hover, soft backgrounds
+ *   --bg         : #ffffff  (white)       — page background
+ *   --surface    : #f8fafc  (off-white)   — card backgrounds
+ *   --surface-2  : #eef2f7  (light grey)  — alternate surface
+ *   --text       : #1e293b  (dark slate)  — body text
+ *   --muted      : #64748b  (slate grey)  — secondary text
+ *   --error      : #dc2626  (red)         — validation errors
+ *   --border     : #e2e8f0  (light border)
+ */
+
+/* =========================================================================
+   CSS Variables
+   ========================================================================= */
+
+:root {
+  --primary   : #1a3c5e;
+  --accent    : #2a9d8f;
+  --accent-lt : #e8f7f5;
+  --bg        : #ffffff;
+  --surface   : #f8fafc;
+  --surface-2 : #eef2f7;
+  --text      : #1e293b;
+  --muted     : #64748b;
+  --error     : #dc2626;
+  --border    : #e2e8f0;
+  --radius    : 10px;
+  --radius-sm : 6px;
+  --shadow-sm : 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow    : 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --shadow-lg : 0 10px 30px rgba(0,0,0,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --transition: 0.22s ease;
+}
+
+/* =========================================================================
+   Reset & Base
+   ========================================================================= */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: #1f7a6e;
+  text-decoration: none;
+}
+
+/* =========================================================================
+   Fade-in animation — applied to major sections on the view page
+   ========================================================================= */
+
+/* Keyframe: slide up + fade in */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Utility class — add to any element you want to animate */
+.fade-in {
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* Stagger delays for sequential sections */
+.fade-in-1 { animation-delay: 0.05s; }
+.fade-in-2 { animation-delay: 0.12s; }
+.fade-in-3 { animation-delay: 0.20s; }
+.fade-in-4 { animation-delay: 0.28s; }
+.fade-in-5 { animation-delay: 0.36s; }
+
+/* =========================================================================
+   Sticky Navigation Bar
+   ========================================================================= */
+
+.navbar {
+  /* Sticky: stays at top when scrolling */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background-color: var(--primary);
+  padding: 0 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+
+  /* Subtle bottom shadow to lift navbar above content */
+  box-shadow: 0 2px 12px rgba(26, 60, 94, 0.25);
+}
+
+/* App title / brand */
+.navbar-brand {
+  color: #ffffff;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  text-decoration: none;
+  transition: opacity var(--transition);
+}
+
+.navbar-brand:hover {
+  opacity: 0.85;
+  text-decoration: none;
+  color: #ffffff;
+}
+
+/* Nav links list */
+.navbar-links {
+  display: flex;
+  gap: 0.25rem;
+  list-style: none;
+}
+
+/* Each nav link — pill-style hover */
+.navbar-links a {
+  color: #b8d4ee;
+  font-size: 0.875rem;
+  font-weight: 500;
+  padding: 0.4rem 0.9rem;
+  border-radius: 20px;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.navbar-links a:hover {
+  background-color: rgba(255,255,255,0.12);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* =========================================================================
+   Page Container
+   ========================================================================= */
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem 1.5rem 4rem;
+}
+
+/* Page heading (used on form page) */
+.page-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.25rem;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+}
+
+/* =========================================================================
+   Form — Input Form Page (index.html)
+   ========================================================================= */
+
+.form-card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-sm);
+  padding: 2rem;
+  margin-bottom: 1.75rem;
+  transition: box-shadow var(--transition);
+}
+
+.form-card:hover {
+  box-shadow: var(--shadow);
+}
+
+/* Section heading inside the form */
+.form-section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding-bottom: 0.5rem;
+  margin-bottom: 1.25rem;
+  /* Accent underline */
+  border-bottom: 2px solid var(--accent);
+}
+
+/* Individual field group */
+.form-group {
+  margin-bottom: 1.1rem;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+/* Required field asterisk */
+.required-star {
+  color: var(--error);
+  margin-left: 2px;
+}
+
+/* Optional label hint */
+.optional-hint {
+  font-weight: 400;
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-left: 4px;
+}
+
+/* Text inputs and textareas */
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group input[type="tel"],
+.form-group input[type="url"],
+.form-group textarea {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-family: inherit;
+  color: var(--text);
+  background-color: var(--bg);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(42, 157, 143, 0.15);
+}
+
+/* Input error state */
+.form-group input.input-error,
+.form-group textarea.input-error {
+  border-color: var(--error);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Inline validation error message */
+.error-msg {
+  display: block;
+  color: var(--error);
+  font-size: 0.78rem;
+  margin-top: 0.25rem;
+}
+
+/* Two-column row for short fields (e.g. org + year) */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+/* Project / certification sub-card */
+.sub-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1.2rem;
+  margin-bottom: 1rem;
+}
+
+.sub-card-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Submit button */
+.btn-submit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--accent);
+  color: #ffffff;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.7rem 2.2rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color var(--transition), transform var(--transition),
+              box-shadow var(--transition);
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 12px rgba(42, 157, 143, 0.3);
+}
+
+.btn-submit:hover {
+  background-color: #238a7e;
+  box-shadow: 0 6px 18px rgba(42, 157, 143, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-submit:active {
+  transform: scale(0.98);
+}
+
+/* =========================================================================
+   View Page — Hero / Resume Header
+   ========================================================================= */
+
+/* The resume section card */
+.resume-section {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;           /* clip the hero gradient to rounded corners */
+  margin-bottom: 2.5rem;
+}
+
+/* Hero banner at the top of the resume */
+.resume-header {
+  background: linear-gradient(135deg, var(--primary) 0%, #1e4d7a 60%, #2a6496 100%);
+  padding: 2.5rem 2.5rem 2rem;
+  position: relative;
+}
+
+/* Decorative teal accent bar at the bottom of the hero */
+.resume-header::after {
+  content: '';
+  display: block;
+  height: 4px;
+  background: linear-gradient(90deg, var(--accent), #3dbfb0);
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+/* Name in the hero */
+.resume-name {
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+/* Contact row below the name */
+.resume-contact {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  align-items: center;
+}
+
+/* Each contact item — icon + text pill */
+.resume-contact span,
+.resume-contact a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  color: #cce4f7;
+  font-weight: 500;
+}
+
+.resume-contact a {
+  color: #7dd3c8;
+  background: rgba(255,255,255,0.08);
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: background var(--transition), color var(--transition);
+}
+
+.resume-contact a:hover {
+  background: rgba(255,255,255,0.18);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* =========================================================================
+   View Page — Resume Body (sections below the hero)
+   ========================================================================= */
+
+/* Wrapper for all resume content below the hero */
+.resume-body {
+  padding: 2rem 2.5rem 2.5rem;
+}
+
+/* Each resume section block */
+.resume-block {
+  margin-bottom: 2rem;
+}
+
+/* Section heading with accent left-border and underline */
+.resume-block-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+/* Accent line after the heading text */
+.resume-block-title::after {
+  content: '';
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  border-radius: 2px;
+}
+
+/* Body text inside resume blocks */
+.resume-block p,
+.resume-block .resume-text {
+  font-size: 0.9rem;
+  color: var(--text);
+  white-space: pre-line;   /* preserve newlines entered in textareas */
+  line-height: 1.7;
+}
+
+/* Project item in the resume */
+.project-item {
+  padding: 0.6rem 0;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.6rem;
+}
+
+.project-item:last-child {
+  border-bottom: none;
+}
+
+.project-item strong {
+  color: var(--primary);
+  font-size: 0.92rem;
+}
+
+.project-item .project-link {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-lt);
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+  transition: background var(--transition);
+}
+
+.project-item .project-link:hover {
+  background: #c5ede9;
+  text-decoration: none;
+}
+
+/* Certification item in the resume */
+.cert-item {
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.5rem;
+  align-items: baseline;
+}
+
+.cert-item:last-child {
+  border-bottom: none;
+}
+
+.cert-item strong {
+  color: var(--primary);
+}
+
+.cert-item .cert-org {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* =========================================================================
+   View Page — Action Buttons
+   ========================================================================= */
+
+/* Button row — hidden in print */
+.view-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  flex-wrap: wrap;
+}
+
+/* Download PDF button */
+.btn-download {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: linear-gradient(135deg, var(--primary), #1e4d7a);
+  color: #ffffff;
+  padding: 0.65rem 1.6rem;
+  border: none;
+  border-radius: 30px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(26, 60, 94, 0.3);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.btn-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(26, 60, 94, 0.4);
+}
+
+.btn-download:active {
+  transform: scale(0.97);
+}
+
+/* Edit Details button */
+.btn-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: var(--bg);
+  color: var(--primary);
+  padding: 0.65rem 1.6rem;
+  border: 1.5px solid var(--border);
+  border-radius: 30px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: border-color var(--transition), background var(--transition),
+              transform var(--transition);
+}
+
+.btn-edit:hover {
+  border-color: var(--accent);
+  background: var(--accent-lt);
+  color: var(--primary);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+
+/* =========================================================================
+   View Page — Portfolio Section
+   ========================================================================= */
+
+/* Portfolio wrapper — hidden in print */
+.portfolio-section {
+  margin-top: 3rem;
+}
+
+/* Portfolio hero banner */
+.portfolio-hero {
+  background: linear-gradient(135deg, #0f2942 0%, var(--primary) 50%, #1a5276 100%);
+  border-radius: var(--radius);
+  padding: 2.5rem;
+  margin-bottom: 2.5rem;
+  text-align: center;
+  box-shadow: var(--shadow-lg);
+}
+
+.portfolio-heading {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 0.4rem;
+  letter-spacing: -0.3px;
+}
+
+.portfolio-subheading {
+  color: #9ec5e0;
+  font-size: 0.95rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Profile link badges inside the portfolio hero */
+.portfolio-hero .profile-links {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.profile-link-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 30px;
+  padding: 0.4rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.profile-link-badge:hover {
+  background: rgba(255,255,255,0.2);
+  transform: translateY(-2px);
+  text-decoration: none;
+  color: #ffffff;
+}
+
+/* Portfolio content grid — 2 columns on wide screens */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+/* Full-width block inside the grid */
+.portfolio-grid .full-width {
+  grid-column: 1 / -1;
+}
+
+/* Each portfolio block / card */
+.portfolio-block {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.portfolio-block:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+/* Section heading inside portfolio blocks */
+.portfolio-block-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* Teal dot accent before the title */
+.portfolio-block-title::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* About Me block */
+.portfolio-about .about-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin-bottom: 0.3rem;
+}
+
+.portfolio-about p {
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Profile links inside About Me card (screen-only, not hero) */
+.portfolio-about .profile-links {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Override badge style for the About Me card (dark-on-light) */
+.portfolio-about .profile-link-badge {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 0.8rem;
+}
+
+.portfolio-about .profile-link-badge:hover {
+  background: var(--accent-lt);
+  color: var(--primary);
+}
+
+/* Skills badges */
+.skills-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Individual skill pill */
+.skill-badge {
+  background: var(--accent-lt);
+  color: var(--accent);
+  border: 1px solid rgba(42, 157, 143, 0.25);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.85rem;
+  border-radius: 20px;
+  cursor: default;
+  transition: background var(--transition), color var(--transition),
+              transform var(--transition), box-shadow var(--transition);
+}
+
+/* Hover: pill fills with teal */
+.skill-badge:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(42, 157, 143, 0.3);
+}
+
+/* Portfolio project cards */
+.portfolio-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.portfolio-project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.portfolio-project-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-3px);
+}
+
+/* Teal top accent bar on project cards */
+.portfolio-project-card::before {
+  content: '';
+  display: block;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), #3dbfb0);
+  border-radius: 3px 3px 0 0;
+  margin: -1.2rem -1.2rem 0.5rem;
+}
+
+.portfolio-project-card h4 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.portfolio-project-card p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  flex: 1;
+  line-height: 1.5;
+}
+
+/* "View Project" button on project cards */
+.portfolio-project-card .project-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: var(--accent);
+  padding: 0.35rem 0.9rem;
+  border-radius: 20px;
+  align-self: flex-start;
+  transition: background var(--transition), transform var(--transition);
+}
+
+.portfolio-project-card .project-link:hover {
+  background: #238a7e;
+  transform: translateX(2px);
+  text-decoration: none;
+}
+
+/* Certification cards */
+.cert-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 0.75rem;
+}
+
+.cert-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-sm);
+  padding: 0.9rem 1rem;
+  transition: box-shadow var(--transition), transform var(--transition);
+}
+
+.cert-card:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-2px);
+}
+
+.cert-card strong {
+  display: block;
+  font-size: 0.88rem;
+  color: var(--primary);
+  margin-bottom: 0.2rem;
+}
+
+.cert-card .cert-org {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+/* Contact section */
+.portfolio-contact p {
+  font-size: 0.9rem;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.portfolio-contact .profile-links {
+  margin-top: 0.75rem;
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+/* Override badge style for contact card */
+.portfolio-contact .profile-link-badge {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--primary);
+  font-size: 0.8rem;
+}
+
+.portfolio-contact .profile-link-badge:hover {
+  background: var(--accent-lt);
+  color: var(--primary);
+}
+
+/* =========================================================================
+   Footer
+   ========================================================================= */
+
+.footer {
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-top: 1px solid var(--border);
+  margin-top: 4rem;
+}

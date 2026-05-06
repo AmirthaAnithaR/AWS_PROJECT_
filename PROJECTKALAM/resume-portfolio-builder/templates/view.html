@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ profile.name }} — Resume &amp; Portfolio</title>
+
+  <!-- Main stylesheet (screen) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  <!-- Print stylesheet — only activates when printing / saving as PDF -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/print.css') }}" media="print" />
+</head>
+<body>
+
+  <!-- =====================================================================
+       Sticky Navigation Bar
+       ===================================================================== -->
+  <nav class="navbar" data-testid="navbar">
+    <a class="navbar-brand" href="/">Resume + Portfolio Builder</a>
+    <ul class="navbar-links">
+      <li><a href="/" data-testid="nav-home-link">Home</a></li>
+      <li><a href="/view" data-testid="nav-view-link">View Resume</a></li>
+    </ul>
+  </nav>
+
+  <div class="container">
+
+    <!-- =================================================================
+         RESUME SECTION
+         Fades in on page load via the .fade-in class.
+         ================================================================= -->
+    <section class="resume-section fade-in fade-in-1" data-testid="resume-section">
+
+      <!-- -----------------------------------------------------------------
+           Hero Header — name + contact info on a navy gradient background
+           ----------------------------------------------------------------- -->
+      <div class="resume-header">
+
+        <!-- Name -->
+        <h1 class="resume-name" data-testid="resume-name">{{ profile.name }}</h1>
+
+        <!-- Contact row: email, phone, optional GitHub & LinkedIn -->
+        <div class="resume-contact" data-testid="resume-contact">
+
+          <!-- Email icon + value -->
+          <span>&#9993; {{ profile.email }}</span>
+
+          <!-- Phone icon + value -->
+          <span>&#128222; {{ profile.phone }}</span>
+
+          {# GitHub link — only shown when provided (BR-06) #}
+          {% if profile.github_url %}
+            <a
+              href="{{ profile.github_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="resume-github-link"
+            >&#128279; GitHub</a>
+          {% endif %}
+
+          {# LinkedIn link — only shown when provided (BR-06) #}
+          {% if profile.linkedin_url %}
+            <a
+              href="{{ profile.linkedin_url }}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="resume-linkedin-link"
+            >&#128279; LinkedIn</a>
+          {% endif %}
+
+        </div><!-- /.resume-contact -->
+      </div><!-- /.resume-header (hero) -->
+
+      <!-- -----------------------------------------------------------------
+           Resume Body — all sections below the hero
+           ----------------------------------------------------------------- -->
+      <div class="resume-body">
+
+        <!-- Education -->
+        {% if profile.education %}
+        <div class="resume-block" data-testid="resume-education">
+          <h2 class="resume-block-title">Education</h2>
+          <p class="resume-text">{{ profile.education }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Skills -->
+        {% if profile.skills %}
+        <div class="resume-block" data-testid="resume-skills">
+          <h2 class="resume-block-title">Skills</h2>
+          <p class="resume-text">{{ profile.skills }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Projects -->
+        {% if profile.project1_title or profile.project2_title or profile.project3_title %}
+        <div class="resume-block" data-testid="resume-projects">
+          <h2 class="resume-block-title">Projects</h2>
+
+          {% if profile.project1_title %}
+          <div class="project-item" data-testid="resume-project-1">
+            <strong>{{ profile.project1_title }}</strong>
+            {% if profile.project1_desc %}
+              <span style="color:var(--muted)">— {{ profile.project1_desc }}</span>
+            {% endif %}
+            {% if profile.project1_url %}
+              <a href="{{ profile.project1_url }}" target="_blank" rel="noopener noreferrer"
+                 class="project-link" data-testid="resume-project1-link">View Project</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if profile.project2_title %}
+          <div class="project-item" data-testid="resume-project-2">
+            <strong>{{ profile.project2_title }}</strong>
+            {% if profile.project2_desc %}
+              <span style="color:var(--muted)">— {{ profile.project2_desc }}</span>
+            {% endif %}
+            {% if profile.project2_url %}
+              <a href="{{ profile.project2_url }}" target="_blank" rel="noopener noreferrer"
+                 class="project-link" data-testid="resume-project2-link">View Project</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if profile.project3_title %}
+          <div class="project-item" data-testid="resume-project-3">
+            <strong>{{ profile.project3_title }}</strong>
+            {% if profile.project3_desc %}
+              <span style="color:var(--muted)">— {{ profile.project3_desc }}</span>
+            {% endif %}
+            {% if profile.project3_url %}
+              <a href="{{ profile.project3_url }}" target="_blank" rel="noopener noreferrer"
+                 class="project-link" data-testid="resume-project3-link">View Project</a>
+            {% endif %}
+          </div>
+          {% endif %}
+
+        </div><!-- /.resume-block projects -->
+        {% endif %}
+
+        <!-- Certifications -->
+        {% if profile.cert1_name or profile.cert2_name or profile.cert3_name %}
+        <div class="resume-block" data-testid="resume-certifications">
+          <h2 class="resume-block-title">Certifications</h2>
+
+          {% if profile.cert1_name %}
+          <div class="cert-item" data-testid="resume-cert-1">
+            <strong>{{ profile.cert1_name }}</strong>
+            {% if profile.cert1_org %}
+              <span class="cert-org">— {{ profile.cert1_org }}</span>
+            {% endif %}
+            {% if profile.cert1_year %}
+              <span class="cert-org">({{ profile.cert1_year }})</span>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if profile.cert2_name %}
+          <div class="cert-item" data-testid="resume-cert-2">
+            <strong>{{ profile.cert2_name }}</strong>
+            {% if profile.cert2_org %}
+              <span class="cert-org">— {{ profile.cert2_org }}</span>
+            {% endif %}
+            {% if profile.cert2_year %}
+              <span class="cert-org">({{ profile.cert2_year }})</span>
+            {% endif %}
+          </div>
+          {% endif %}
+
+          {% if profile.cert3_name %}
+          <div class="cert-item" data-testid="resume-cert-3">
+            <strong>{{ profile.cert3_name }}</strong>
+            {% if profile.cert3_org %}
+              <span class="cert-org">— {{ profile.cert3_org }}</span>
+            {% endif %}
+            {% if profile.cert3_year %}
+              <span class="cert-org">({{ profile.cert3_year }})</span>
+            {% endif %}
+          </div>
+          {% endif %}
+
+        </div><!-- /.resume-block certifications -->
+        {% endif %}
+
+        <!-- Action Buttons — hidden in print via print.css -->
+        <div class="view-actions">
+          <button
+            class="btn-download"
+            onclick="window.print()"
+            data-testid="download-pdf-button"
+          >&#x2193; Download as PDF</button>
+
+          <a href="/" class="btn-edit" data-testid="edit-details-link">
+            &#x270E; Edit Details
+          </a>
+        </div>
+
+      </div><!-- /.resume-body -->
+    </section><!-- /.resume-section -->
+
+
+    <!-- =================================================================
+         PORTFOLIO SECTION
+         Hidden in print via print.css (.portfolio-section { display:none })
+         Fades in slightly after the resume section.
+         ================================================================= -->
+    <section class="portfolio-section fade-in fade-in-3" data-testid="portfolio-section">
+
+      <!-- Portfolio hero banner with name and profile links -->
+      <div class="portfolio-hero">
+        <h2 class="portfolio-heading">My Portfolio</h2>
+        <p class="portfolio-subheading">A snapshot of who I am and what I've built.</p>
+
+        {# Show GitHub / LinkedIn as pill buttons in the hero — only if provided #}
+        {% if profile.github_url or profile.linkedin_url %}
+        <div class="profile-links">
+          {% if profile.github_url %}
+            <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer"
+               class="profile-link-badge" data-testid="portfolio-github-link">
+              &#128279; GitHub
+            </a>
+          {% endif %}
+          {% if profile.linkedin_url %}
+            <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer"
+               class="profile-link-badge" data-testid="portfolio-linkedin-link">
+              &#128279; LinkedIn
+            </a>
+          {% endif %}
+        </div>
+        {% endif %}
+      </div><!-- /.portfolio-hero -->
+
+      <!-- Portfolio content in a 2-column grid -->
+      <div class="portfolio-grid">
+
+        <!-- About Me card — full width -->
+        <div class="portfolio-block portfolio-about full-width fade-in fade-in-3"
+             data-testid="portfolio-about">
+          <h3 class="portfolio-block-title">About Me</h3>
+          <p class="about-name">{{ profile.name }}</p>
+          <p>&#9993; {{ profile.email }}</p>
+          <p>&#128222; {{ profile.phone }}</p>
+
+          {# Profile link badges inside the About Me card #}
+          {% if profile.github_url or profile.linkedin_url %}
+          <div class="profile-links">
+            {% if profile.github_url %}
+              <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer"
+                 class="profile-link-badge" data-testid="portfolio-github-link">
+                &#128279; GitHub
+              </a>
+            {% endif %}
+            {% if profile.linkedin_url %}
+              <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer"
+                 class="profile-link-badge" data-testid="portfolio-linkedin-link">
+                &#128279; LinkedIn
+              </a>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Education card -->
+        {% if profile.education %}
+        <div class="portfolio-block portfolio-education fade-in fade-in-3"
+             data-testid="portfolio-education">
+          <h3 class="portfolio-block-title">Education</h3>
+          <p style="white-space: pre-line; font-size:0.9rem; color:var(--text);">
+            {{ profile.education }}
+          </p>
+        </div>
+        {% endif %}
+
+        <!-- Skills card — full width, badges with hover effect -->
+        {% if profile.skills %}
+        <div class="portfolio-block portfolio-skills full-width fade-in fade-in-4"
+             data-testid="portfolio-skills">
+          <h3 class="portfolio-block-title">Skills</h3>
+          <div class="skills-badges">
+            {# Split skills on commas and newlines, render each as a hoverable pill #}
+            {% for skill in profile.skills.replace('\n', ',').split(',') %}
+              {% set skill_clean = skill.strip() %}
+              {% if skill_clean %}
+                <span class="skill-badge" data-testid="skill-badge">{{ skill_clean }}</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Projects — card grid, full width -->
+        {% if profile.project1_title or profile.project2_title or profile.project3_title %}
+        <div class="portfolio-block portfolio-projects full-width fade-in fade-in-4"
+             data-testid="portfolio-projects">
+          <h3 class="portfolio-block-title">Projects</h3>
+
+          <!-- Project cards in a responsive grid -->
+          <div class="portfolio-projects-grid">
+
+            {% if profile.project1_title %}
+            <div class="portfolio-project-card" data-testid="portfolio-project-1">
+              <h4>{{ profile.project1_title }}</h4>
+              {% if profile.project1_desc %}<p>{{ profile.project1_desc }}</p>{% endif %}
+              {% if profile.project1_url %}
+                <a href="{{ profile.project1_url }}" target="_blank" rel="noopener noreferrer"
+                   class="project-link" data-testid="portfolio-project1-link">
+                  View Project &#8594;
+                </a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            {% if profile.project2_title %}
+            <div class="portfolio-project-card" data-testid="portfolio-project-2">
+              <h4>{{ profile.project2_title }}</h4>
+              {% if profile.project2_desc %}<p>{{ profile.project2_desc }}</p>{% endif %}
+              {% if profile.project2_url %}
+                <a href="{{ profile.project2_url }}" target="_blank" rel="noopener noreferrer"
+                   class="project-link" data-testid="portfolio-project2-link">
+                  View Project &#8594;
+                </a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            {% if profile.project3_title %}
+            <div class="portfolio-project-card" data-testid="portfolio-project-3">
+              <h4>{{ profile.project3_title }}</h4>
+              {% if profile.project3_desc %}<p>{{ profile.project3_desc }}</p>{% endif %}
+              {% if profile.project3_url %}
+                <a href="{{ profile.project3_url }}" target="_blank" rel="noopener noreferrer"
+                   class="project-link" data-testid="portfolio-project3-link">
+                  View Project &#8594;
+                </a>
+              {% endif %}
+            </div>
+            {% endif %}
+
+          </div><!-- /.portfolio-projects-grid -->
+        </div><!-- /.portfolio-block projects -->
+        {% endif %}
+
+        <!-- Certifications — card grid, full width -->
+        {% if profile.cert1_name or profile.cert2_name or profile.cert3_name %}
+        <div class="portfolio-block full-width fade-in fade-in-5"
+             data-testid="portfolio-certifications">
+          <h3 class="portfolio-block-title">Certifications</h3>
+          <div class="cert-cards">
+
+            {% if profile.cert1_name %}
+            <div class="cert-card" data-testid="portfolio-cert-1">
+              <strong>{{ profile.cert1_name }}</strong>
+              {% if profile.cert1_org %}
+                <span class="cert-org">{{ profile.cert1_org }}</span>
+              {% endif %}
+              {% if profile.cert1_year %}
+                <span class="cert-org"> &middot; {{ profile.cert1_year }}</span>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            {% if profile.cert2_name %}
+            <div class="cert-card" data-testid="portfolio-cert-2">
+              <strong>{{ profile.cert2_name }}</strong>
+              {% if profile.cert2_org %}
+                <span class="cert-org">{{ profile.cert2_org }}</span>
+              {% endif %}
+              {% if profile.cert2_year %}
+                <span class="cert-org"> &middot; {{ profile.cert2_year }}</span>
+              {% endif %}
+            </div>
+            {% endif %}
+
+            {% if profile.cert3_name %}
+            <div class="cert-card" data-testid="portfolio-cert-3">
+              <strong>{{ profile.cert3_name }}</strong>
+              {% if profile.cert3_org %}
+                <span class="cert-org">{{ profile.cert3_org }}</span>
+              {% endif %}
+              {% if profile.cert3_year %}
+                <span class="cert-org"> &middot; {{ profile.cert3_year }}</span>
+              {% endif %}
+            </div>
+            {% endif %}
+
+          </div><!-- /.cert-cards -->
+        </div>
+        {% endif %}
+
+        <!-- Contact card -->
+        <div class="portfolio-block portfolio-contact full-width fade-in fade-in-5"
+             data-testid="portfolio-contact">
+          <h3 class="portfolio-block-title">Contact</h3>
+          <p>&#9993; {{ profile.email }}</p>
+          <p>&#128222; {{ profile.phone }}</p>
+
+          {% if profile.github_url or profile.linkedin_url %}
+          <div class="profile-links">
+            {% if profile.github_url %}
+              <a href="{{ profile.github_url }}" target="_blank" rel="noopener noreferrer"
+                 class="profile-link-badge" data-testid="portfolio-contact-github">
+                &#128279; GitHub
+              </a>
+            {% endif %}
+            {% if profile.linkedin_url %}
+              <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener noreferrer"
+                 class="profile-link-badge" data-testid="portfolio-contact-linkedin">
+                &#128279; LinkedIn
+              </a>
+            {% endif %}
+          </div>
+          {% endif %}
+        </div>
+
+      </div><!-- /.portfolio-grid -->
+    </section><!-- /.portfolio-section -->
+
+  </div><!-- /.container -->
+
+  <footer class="footer">
+    Resume + Portfolio Builder &mdash; Built with Flask &amp; SQLite
+  </footer>
+
+</body>
+</html>
