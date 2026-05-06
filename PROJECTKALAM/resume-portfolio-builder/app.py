@@ -152,11 +152,11 @@ def view():
 # ---------------------------------------------------------------------------
 # Application entry point
 # ---------------------------------------------------------------------------
-
+init_db()
 if __name__ == "__main__":
     # Initialize the database (creates table if it doesn't exist)
     # This is safe to call on every startup — uses IF NOT EXISTS
-    init_db()
+    
 
     # Start the Flask development server
     # debug=True enables auto-reload on code changes (useful during development)
